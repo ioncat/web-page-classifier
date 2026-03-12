@@ -23,10 +23,10 @@ flowchart LR
     A([raw_links.txt]) --> B
 
     subgraph pipeline ["Пайплайн"]
-        B[Step 1\nИмпорт]
-        B --> C[Step 2\nПарсинг заголовков]
-        C --> D[Step 3\nLLM-классификация]
-        D --> E[Step 4\nML-классификатор\n🔜]
+        B["Step 1<br/>Импорт"]
+        B --> C["Step 2<br/>Парсинг заголовков"]
+        C --> D["Step 3<br/>LLM-классификация"]
+        D --> E["Step 4<br/>ML-классификатор<br/>🔜"]
     end
 
     pipeline --> F[(urls.db)]
