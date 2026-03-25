@@ -17,6 +17,9 @@
       <p class="mt-1 text-sm text-gray-500">{{ total }} ссылок · страница {{ page }} из {{ pages }}</p>
     </div>
   </div>
+  <div class="mt-3">
+    {% include "_sort_bar.html" %}
+  </div>
 </div>
 
 <!-- URL cards -->
@@ -30,7 +33,7 @@
 {% if pages > 1 %}
 <nav class="mt-8 flex items-center justify-center gap-2">
   {% if page > 1 %}
-  <a href="?page={{ page - 1 }}"
+  <a href="?page={{ page - 1 }}&sort={{ sort }}"
      class="px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300
             rounded-lg hover:bg-gray-50">
     ← Назад
@@ -42,7 +45,7 @@
   </span>
 
   {% if page < pages %}
-  <a href="?page={{ page + 1 }}"
+  <a href="?page={{ page + 1 }}&sort={{ sort }}"
      class="px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300
             rounded-lg hover:bg-gray-50">
     Вперёд →
