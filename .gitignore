@@ -24,6 +24,10 @@ benchmark/dryrun_log.csv
 google_searches.csv
 *_searches.csv
 
+# Экспорты и архив (рабочие артефакты)
+exports/
+archive/
+
 # Временные файлы Office
 ~$*
 
@@ -34,5 +38,9 @@ models/
 .claude/
 .idea/
 .vscode/
+
+# Web UI venv (отдельный от корневого)
+web/venv/
+web/.env
 
 # Личные заметки
