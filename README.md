@@ -163,8 +163,6 @@ python main.py --only-classify --model mistral-small3.2:24b --workers 4
 python main.py --url https://habr.com/ru/articles/805105/ --dry-run
 ```
 
----
-
 ## Project Structure
 
 ```
