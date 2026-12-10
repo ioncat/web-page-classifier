@@ -29,3 +29,9 @@ web/venv/
 web/.env
 
 # Личные заметки
+
+# Local settings (.env.example is the template)
+.env
+
+# Scratch output of pipeline runs
+pipeline/out*.txt
