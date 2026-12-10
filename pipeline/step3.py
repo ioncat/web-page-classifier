@@ -191,14 +191,14 @@ def classify_url(
         ValueError            — модель вернула пустой ответ
         Exception             — ошибка соединения (Ollama недоступна)
     """
+    _init_taxonomy()
     prompt = _build_prompt(title or "", url, hints, description=description, section=section)
     options: dict = {"num_predict": NUM_PREDICT_SINGLE, "temperature": OLLAMA_TEMPERATURE, "num_ctx": OLLAMA_NUM_CTX}
-    if no_think:
-        options["think"] = False
     resp = client.chat(
         model=model,
         messages=[{"role": "user", "content": prompt}],
         options=options,
+        think=False if no_think else None,
     )
     raw = resp.message.content.strip()
 
@@ -223,14 +223,14 @@ def classify_batch(
     для данной позиции). Для None-элементов вызывающая сторона делает fallback
     на classify_url.
     """
+    _init_taxonomy()
     prompt = _build_batch_prompt(items, hints)
     options: dict = {"num_predict": len(items) * NUM_PREDICT_PER_URL, "temperature": OLLAMA_TEMPERATURE, "num_ctx": OLLAMA_NUM_CTX}
-    if no_think:
-        options["think"] = False
     resp = client.chat(
         model=model,
         messages=[{"role": "user", "content": prompt}],
         options=options,
+        think=False if no_think else None,
     )
     raw = resp.message.content.strip()
 

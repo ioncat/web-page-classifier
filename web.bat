@@ -26,7 +26,7 @@ if errorlevel 1 (
     echo.
     echo To recreate:
     echo     rmdir /s /q web\venv
-    echo     "C:\Program Files\Python312\python.exe" -m venv web\venv
+    echo     python -m venv web\venv
     echo     web\venv\Scripts\python.exe -m pip install -r web\requirements.txt
     echo.
     pause
@@ -48,6 +48,7 @@ if errorlevel 1 (
 
 cd /d "%ROOT%"
 set "CMD=venv\Scripts\python.exe -m uvicorn app:app --port %WEB_PORT% --reload"
+if exist "%ROOT%.env" set "CMD=%CMD% --env-file ..\.env"
 
 :: Открываем в Windows Terminal если доступен, иначе обычный cmd
 where wt >nul 2>&1

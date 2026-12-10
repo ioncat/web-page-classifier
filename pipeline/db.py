@@ -410,11 +410,13 @@ def set_category(url: str, category: str, model: str | None = None) -> None:
 
 def reset_categories() -> int:
     """Сбрасывает category и tagged_by для всех done-записей (подготовка к ре-тэггингу).
+    Категории, назначенные вручную (manual_override=1), не трогает.
     Возвращает кол-во затронутых строк.
     """
     with get_conn() as conn:
         cur = conn.execute(
-            "UPDATE urls SET category = NULL, tagged_by = NULL WHERE status = 'done'"
+            "UPDATE urls SET category = NULL, tagged_by = NULL"
+            " WHERE status = 'done' AND COALESCE(manual_override, 0) = 0"
         )
         return cur.rowcount
 
@@ -429,7 +431,7 @@ def reset_categories_by_domain(domain: str) -> int:
     domain_norm = domain.lower().removeprefix("www.")
     with get_conn() as conn:
         rows = conn.execute(
-            "SELECT url FROM urls WHERE status = 'done'"
+            "SELECT url FROM urls WHERE status = 'done' AND COALESCE(manual_override, 0) = 0"
         ).fetchall()
         urls_in_domain = [
             row["url"] for row in rows
@@ -520,6 +522,7 @@ def accept_model(model: str) -> int:
                                  WHERE mr.url_id = urls.id AND mr.model = ?),
                    tagged_by = ?
              WHERE id IN (SELECT url_id FROM model_results WHERE model = ?)
+               AND COALESCE(manual_override, 0) = 0
         """, (model, model, model))
         return cur.rowcount
 

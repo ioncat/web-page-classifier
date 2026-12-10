@@ -58,7 +58,8 @@ def _get_benchmark_ids(n: int) -> list[int]:
     """Возвращает id первых N done-URL (с title) из БД."""
     with get_conn() as con:
         rows = con.execute(
-            "SELECT id FROM urls WHERE status = 'done' AND title IS NOT NULL LIMIT ?",
+            "SELECT id FROM urls WHERE status = 'done' AND title IS NOT NULL"
+            " AND COALESCE(manual_override, 0) = 0 ORDER BY id LIMIT ?",
             (n,),
         ).fetchall()
     return [r["id"] for r in rows]

@@ -221,7 +221,8 @@ def benchmark_eligible_count() -> int:
         return conn.execute(
             "SELECT COUNT(*) FROM urls "
             "WHERE status='done' AND category IS NOT NULL "
-            "AND title IS NOT NULL AND title != ''"
+            "AND title IS NOT NULL AND title != '' "
+            "AND COALESCE(manual_override, 0) = 0"
         ).fetchone()[0]
 
 
@@ -252,6 +253,7 @@ def benchmark_snapshot(limit: int) -> list[int]:
             "SELECT id, category, tagged_by FROM urls "
             "WHERE status='done' AND category IS NOT NULL "
             "AND title IS NOT NULL AND title != '' "
+            "AND COALESCE(manual_override, 0) = 0 "
             "ORDER BY id LIMIT ?",
             (limit,),
         ).fetchall()
@@ -819,6 +821,7 @@ def accept_model_results(model: str) -> int:
                SET category  = (SELECT category FROM model_results WHERE model_results.url_id = urls.id AND model_results.model = ?),
                    tagged_by = ?
              WHERE id IN (SELECT url_id FROM model_results WHERE model = ?)
+               AND COALESCE(manual_override, 0) = 0
         """, (model, model, model))
         return cur.rowcount
 

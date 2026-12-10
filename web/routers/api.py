@@ -199,7 +199,7 @@ def _check_pipeline_python(python_path: str | None = None) -> str | None:
     recreate_hint = (
         "To recreate the pipeline venv:\n"
         "  rmdir /s /q pipeline\\venv\n"
-        "  \"C:\\Program Files\\Python312\\python.exe\" -m venv pipeline\\venv\n"
+        "  python -m venv pipeline\\venv\n"
         "  pipeline\\venv\\Scripts\\python.exe -m pip install -r pipeline\\requirements.txt\n"
         "  pipeline\\venv\\Scripts\\python.exe -m pip install -r pipeline\\requirements-ml.txt"
     )
