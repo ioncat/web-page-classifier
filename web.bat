@@ -1,5 +1,18 @@
 @echo off
+setlocal enabledelayedexpansion
 set "ROOT=%~dp0"
+
+:: ── Read .env ────────────────────────────────────────────────────────────────
+set "WEB_PORT=8000"
+if exist "%ROOT%.env" (
+    for /f "usebackq tokens=1,* delims==" %%A in ("%ROOT%.env") do (
+        set "line=%%A"
+        if not "!line:~0,1!"=="#" (
+            if "%%A"=="WEB_PORT" set "WEB_PORT=%%B"
+        )
+    )
+)
+
 cd /d "%ROOT%web"
 
 :: Pre-flight: проверка что python.exe в venv работает
@@ -34,7 +47,7 @@ if errorlevel 1 (
 )
 
 cd /d "%ROOT%"
-set "CMD=venv\Scripts\python.exe -m uvicorn app:app --port 8000 --reload"
+set "CMD=venv\Scripts\python.exe -m uvicorn app:app --port %WEB_PORT% --reload"
 
 :: Открываем в Windows Terminal если доступен, иначе обычный cmd
 where wt >nul 2>&1
@@ -46,4 +59,4 @@ if %errorlevel% == 0 (
 
 :: Даём серверу 2 секунды запуститься, затем открываем браузер
 timeout /t 2 /nobreak >nul
-start http://localhost:8000
+start http://localhost:%WEB_PORT%
