@@ -1,37 +1,19 @@
-# Данные (БД, входные файлы, артефакты)
+# Data: database, input links, exports, trained models
 data/
+
+# Settings
+.env
 
 # Python
 __pycache__/
 *.py[cod]
-*.pyo
-*.egg-info/
-.venv/
 venv/
-env/
+.venv/
 
-# Временные файлы Office
-~$*
+# Run output
+pipeline/out*.txt
+pipeline/benchmark/*.csv
 
-# Логи benchmark (pipeline)
-pipeline/benchmark/dryrun_log.csv
-
-# Архив (рабочие артефакты, не для публичного репо)
-archive/
-
-# IDE / Claude (internal settings, not for public repo)
-.claude/
+# Editors
 .idea/
 .vscode/
-
-# Web UI venv (отдельный от корневого)
-web/venv/
-web/.env
-
-# Личные заметки
-
-# Local settings (.env.example is the template)
-.env
-
-# Scratch output of pipeline runs
-pipeline/out*.txt
